@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ChainForge
 
-## Getting Started
+A curated Web3 directory to discover the best blockchain tools — wallets, DEXs,
+bridges, launchpads, analytics, AI tools, infrastructure and developer
+resources.
 
-First, run the development server:
+Built as a production-grade SaaS site with **Next.js 15**, **TypeScript**,
+**Tailwind CSS v4**, **shadcn/ui**, **Framer Motion** and **Lucide**.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                     |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Start the development server    |
+| `npm run build` | Create a production build       |
+| `npm run start` | Run the production server       |
+| `npm run lint`  | Lint the codebase with ESLint   |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+Feature-based, scalable structure. There is no backend for the MVP — all data
+lives in JSON and is read through a single data-access layer (`src/lib/directory.ts`)
+so a future database migration only touches that file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+  app/          # App Router routes + global styles
+  components/
+    ui/         # shadcn/ui primitives
+    layout/     # navbar, footer, mobile nav
+    shared/     # reusable presentational components
+  data/         # categories (with icons) + tools.json
+  hooks/        # reusable client hooks
+  lib/          # site config, cn() util, data-access layer
+  types/        # shared TypeScript types
+  utils/        # pure formatting helpers
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Design tokens (colors, radius, shadows, typography) are defined once in
+`src/app/globals.css`.
 
-## Deploy on Vercel
+## Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The product is built in phases: foundation & design system → landing → explore
+(search + filters) → tool detail & favorites → data population → responsive &
+accessibility → performance & SEO.
